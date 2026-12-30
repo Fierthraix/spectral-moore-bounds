@@ -1,0 +1,15 @@
+name = "SpectralMoore"
+version = "0.1.0"
+defaultTargets = ["SpectralInterval"]
+
+[leanOptions]
+warningAsError = true
+
+[[require]]
+name = "lean-pool"
+git = "https://github.com/LeanPool/lean-pool"
+rev = "fe4ae180880786344abaeff253be34ce33a7915b"
+
+[[lean_lib]]
+name = "SpectralInterval"
+roots = ["AffinePlaneBound", "MooreGap", "MooreMatrix", "MooreMoment", "MooreScalar", "MooreWeights", "ProjectivePlane", "SharpBelow", "SharpClasses", "SharpCompletion", "SharpForm", "SharpGirth", "SharpLocal", "SharpMoore", "SharpOdd", "SharpOverlap", "SharpSeven", "SharpShell", "SharpSides", "SharpSpacing", "SharpSpectrum", "SharpTwins", "SpectralInterval", "SpectralMaximum", "ClassMatrix", "Semiplane", "SplitThirty", "BlockIncidence", "RankLift", "Isotropic", "Augment", "QuotientDet", "DegreeResidue", "Thirty", "Rigidity30", "SecondOrdered", "EigenJump", "TestsOnly", "GeneralBlock", "GeneralDet", "GeneralIncidence", "GeneralObstruction", "GeneralResidue", "GeneralSplit", "GeneralQuotientStack", "ExtraDet", "GeneralRigidity", "Certify", "Paired", "Closed0030", "Closed0230", "Closed0422", "Closed0614", "Closed0762", "Closed0854", "Closed1034", "Closed1194", "Closed1302", "Closed1554", "Closed1722", "Closed1914", "ClosedIntervals", "PlaneSpectrum", "OddFamily", "OddExtra", "OddLarge", "PairEven", "PairMixed", "PairFinal", "Maxima"]

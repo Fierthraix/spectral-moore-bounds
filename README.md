@@ -21,3 +21,11 @@ The dependency manifest pins Lean Pool and Mathlib. The first command retrieves 
 All spectral bounds are expressed using the adjacency eigenvectors perpendicular to the constants. The lower bounds construct finite connected regular simple graphs.
 * [SharpCompletion.lean](SharpCompletion.lean) constructs the design of an affine plane from each extremal graph. [SharpClasses.lean](SharpClasses.lean) gives divisibility restrictions on near-extremal orders.
 * [SharpSpectrum.lean](SharpSpectrum.lean) restricts all squared adjacency eigenvalues at these orders. The [small-degree checks](experiments/SmallCheck.py) use rational intervals in Python and are separate from the proofs in Lean.
+
+## Follow-up: exact closed-interval maxima for 64 specified degrees
+
+The [ClosedMoore proof](ClosedMoore/README.md) gives the exact value 2(k(k-1)+1) for the entire interval sqrt(k-1) <= theta <= sqrt(k) for each of the [64 verified degrees](ClosedMoore/VerifiedMaxima.csv), and characterizes every maximizer as a projective-plane incidence graph of order k-1. In particular, k=30 has maximum 1742. Three symbolic sufficient conditions broaden the method without claiming all degrees or infinitely many qualifying primes.
+
+See [SharpMoore.General.verified_maxima](ClosedMoore/Maxima.lean), the [recorded kernel replay](ClosedMoore/Replay.txt) and [axiom audit](ClosedMoore/Axioms.txt). The replay covers 1,226 local logical declarations, with 429 axiom checks. This AI-assisted extension preserves the prior proof and does not claim historical priority.
+
+The separate [arithmetic survey](MooreSurvey/README.md) records 319,404 independently checked modular exclusions across 18,590 qualifying degrees through one million. Its full table has not been checked in Lean, and overlaps the formal table. Missing degrees are inconclusive.
