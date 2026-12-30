@@ -1,0 +1,21 @@
+Verified 354 complete degrees and 11456 exclusions.
+Strong.full.1 309
+Strong.full.2 189
+Strong.reduced.1 11
+Strong.reduced.2 3
+Tests.quotient 5371
+Tests.quotient_stack.1 545
+Tests.quotient_stack.2 380
+Tests.residue.1 2534
+Tests.residue.2 1982
+UnitTests.incEven 68
+UnitTests.incOdd 26
+UnitTests.quotEven 11
+UnitTests.quotOdd 27
+Independent full scan matches every additional degree and the archived baseline fingerprint.
+First level | degrees | pairs in those degrees | pairs first excluded at this level
+base 18590 319404 1787550
+strong 227 6848 3016
+unit 127 4608 1423
+open 59781 1607549 146420
+Total successful degrees 18944

@@ -29,3 +29,11 @@ The [ClosedMoore proof](ClosedMoore/README.md) gives the exact value 2(k(k-1)+1)
 See [SharpMoore.General.verified_maxima](ClosedMoore/Maxima.lean), the [recorded kernel replay](ClosedMoore/Replay.txt) and [axiom audit](ClosedMoore/Axioms.txt). The replay covers 1,226 local logical declarations, with 429 axiom checks. This AI-assisted extension preserves the prior proof and does not claim historical priority.
 
 The separate [arithmetic survey](MooreSurvey/README.md) records 319,404 independently checked modular exclusions across 18,590 qualifying degrees through one million. Its full table has not been checked in Lean, and overlaps the formal table. Missing degrees are inconclusive.
+
+## Further follow-up: exact maxima for 18,952 specified degrees
+
+The [SpectralMoore proof package](SpectralMoore/README.md) now formally checks every one of the 18,590 earlier survey successes, 354 additional qualifying degrees through one million, and eight degrees beyond that range. The [combined theorem](SpectralMoore/ArchiveProof/Combined.lean), `MooreArithmetic.Combined.exact_maxima`, proves the full closed-interval formula and `all_maximizers` characterizes the equality graphs. The [degree table](SpectralMoore/Degrees.csv) has 18,952 distinct rows.
+
+The [proof guide](SpectralMoore/Proof.md) describes strengthened arithmetic criteria and an unconditional asymptotic result: `MooreArithmetic.uniform_excess` proves that along a strictly increasing sequence of degrees the excess over the projective-plane order is o(k/log k), uniformly for thresholds in the interval. This does not prove exact equality for infinitely many degrees or resolve the general problem.
+
+The bundled evidence records 204 local library modules replayed by the Lean kernel (14,603 logical declarations), with six compiler-only helpers skipped and 657 distinct axiom checks (standard Lean axioms only). The package uses Lean 4.36.0 and pinned dependencies and includes the reproduction instructions. The classification of the full population of eligible smaller degrees is external, and absence from the verified table is inconclusive. No historical priority claim is intended. This is AI-assisted research. Earlier public artifacts are preserved; the archived Status.md is the report from before this update.

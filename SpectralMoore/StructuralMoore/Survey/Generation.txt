@@ -1,0 +1,10 @@
+Eligible degrees 78725 candidate pairs 1938409
+First level | degrees | pairs in those degrees | pairs first excluded at this level
+base 18590 319404 1787550
+strong 227 6848 3016
+unit 127 4608 1423
+open 59781 1607549 146420
+Added degrees 354 complete witness rows 11456
+Total successful degrees 18944
+Baseline degree/count SHA256 adc780e7b88487228e71485ca164f3a9b6598e9f9b7aa038cd9a41c61707b707
+Archived baseline hash, degree set and per-degree counts match.

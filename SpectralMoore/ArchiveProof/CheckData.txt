@@ -1,0 +1,3 @@
+74 modules. Validated 330860 records for 18944 distinct degrees.
+Passed: 18590 degrees, 319404 candidate larger orders.
+Covered degrees up to 2048: 58
