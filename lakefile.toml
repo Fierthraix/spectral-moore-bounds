@@ -1,0 +1,15 @@
+name = "SpectralMoore"
+version = "0.1.0"
+defaultTargets = ["SpectralInterval"]
+
+[leanOptions]
+warningAsError = true
+
+[[require]]
+name = "lean-pool"
+git = "https://github.com/LeanPool/lean-pool"
+rev = "fe4ae180880786344abaeff253be34ce33a7915b"
+
+[[lean_lib]]
+name = "SpectralInterval"
+roots = ["AffinePlaneBound", "MooreGap", "MooreMatrix", "MooreMoment", "MooreScalar", "MooreWeights", "ProjectivePlane", "SharpBelow", "SharpClasses", "SharpCompletion", "SharpForm", "SharpGirth", "SharpLocal", "SharpMoore", "SharpOdd", "SharpOverlap", "SharpSeven", "SharpShell", "SharpSides", "SharpSpacing", "SharpSpectrum", "SharpTwins", "SpectralInterval", "SpectralMaximum"]
