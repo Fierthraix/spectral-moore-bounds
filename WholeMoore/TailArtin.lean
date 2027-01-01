@@ -1,0 +1,109 @@
+module
+
+public import ArtinFinite
+public import ArtinValue
+public import TailLimit
+
+/-!
+# Relative density of prime predecessors with squarefree odd part
+
+Finite progressions determine the candidate limit. The uniform
+square-tail bound controls passage from finitely many prime-square
+exclusions to all of them.
+-/
+
+@[expose] public section
+noncomputable section
+namespace MooreDensity
+open Finset Filter Asymptotics Real
+open scoped Classical Topology
+
+theorem mem_artinSuccess {q X : ℕ} :
+    q ∈ artinSuccess X ↔ q ≤ X ∧ q.Prime ∧ q%4=3 ∧ oddFree (q+1) := by
+  rw [artinSuccess,mem_filter,Nat.mem_primesLE,and_assoc]
+
+private theorem artin_subset (Y X : ℕ) : artinSuccess X ⊆ artinSet Y X := by
+  intro q h
+  obtain ⟨h,h4,hf⟩ := mem_filter.mp h
+  refine mem_filter.mpr ⟨h,h4,fun p hp => ?_⟩
+  obtain ⟨hp,ht⟩ := mem_filter.mp hp
+  exact hf p (Nat.mem_primesLE.mp hp).2 ht
+
+private theorem artin_cover (Y X : ℕ) :
+    artinSet Y X ⊆ artinSuccess X ∪ squareTail X Y := by
+  intro q h
+  obtain ⟨h,h4,hf⟩ := mem_filter.mp h
+  rw [mem_union]
+  by_cases ho : oddFree (q+1)
+  · exact Or.inl (mem_filter.mpr ⟨h,h4,ho⟩)
+  unfold oddFree at ho
+  push Not at ho
+  obtain ⟨p,hp,h2,hd⟩ := ho
+  refine Or.inr (mem_filter.mpr ⟨h,p,?_,hd⟩)
+  by_contra! hh
+  exact hf p (mem_filter.mpr ⟨Nat.mem_primesLE.mpr ⟨hh,hp⟩,h2⟩) hd
+
+private theorem artin_scaled_le {X : ℕ} (hx : 1<X) (Y : ℕ) :
+    ((artinSuccess X).card:ℝ)*log X/X ≤ ((artinSet Y X).card:ℝ)*log X/X := by
+  have := log_pos (show (1:ℝ)<X by exact_mod_cast hx)
+  exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right
+    (Nat.cast_le.mpr (card_le_card (artin_subset Y X))) this.le) (by positivity)
+
+private theorem artin_scaled_ge {X : ℕ} (hx : 1<X) (Y : ℕ) :
+    ((artinSet Y X).card:ℝ)*log X/X -
+      (576/((Y:ℝ)+1) + 56/(eighthRoot X:ℝ)) ≤ ((artinSuccess X).card:ℝ)*log X/X := by
+  have hl := log_pos (show (1:ℝ)<X by exact_mod_cast hx)
+  have hc := Nat.cast_le (α:=ℝ) |>.mpr ((card_le_card (artin_cover Y X)).trans (card_union_le _ _))
+  rw [Nat.cast_add] at hc
+  apply sub_le_iff_le_add.mpr
+  refine (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right hc hl.le)
+    (show (0:ℝ) ≤ X by positivity)).trans ?_
+  rw [add_mul,add_div]
+  exact add_le_add le_rfl (square_tail_scaled hx Y)
+
+/-- Prime-scale density after imposing every odd-prime square exclusion. -/
+theorem artin_scaled :
+    Tendsto (fun X : ℕ => ((artinSuccess X).card:ℝ)*log X/X) atTop (𝓝 artin) := by
+  have hA := artin_limit
+  have hY : Tendsto (fun Y : ℕ => (Y:ℝ)+1) atTop atTop :=
+    tendsto_atTop_mono (f:=fun Y : ℕ => (Y:ℝ))
+      (fun Y => le_add_of_nonneg_right zero_le_one) tendsto_natCast_atTop_atTop
+  have ht := hA.sub ((tendsto_const_nhds (x:=(576:ℝ))).div_atTop hY)
+  rw [sub_zero] at ht
+  have he : Tendsto (fun X : ℕ => (eighthRoot X:ℝ)) atTop atTop :=
+    tendsto_natCast_atTop_atTop.comp eighth_tendsto
+  have herr := (tendsto_const_nhds (x:=(56:ℝ))).div_atTop he
+  apply tendsto_order.mpr
+  constructor
+  · intro l hl
+    obtain ⟨Y,hY⟩ := (ht.eventually_const_lt hl).exists
+    have h := (artin_finite Y).sub ((tendsto_const_nhds (x:=576/((Y:ℝ)+1))).add herr)
+    rw [add_zero] at h
+    filter_upwards [h.eventually_const_lt hY,eventually_gt_atTop 1] with X hX hx
+    exact hX.trans_le (artin_scaled_ge hx Y)
+  · intro u hu
+    obtain ⟨Y,hY⟩ := (hA.eventually_lt_const hu).exists
+    filter_upwards [(artin_finite Y).eventually_lt_const hY,eventually_gt_atTop 1] with X hX hx
+    exact (artin_scaled_le hx Y).trans_lt hX
+
+/-- Relative density among all prime predecessors. -/
+theorem artin_density :
+    Tendsto (fun X : ℕ => ((artinSuccess X).card:ℝ)/X.primeCounting) atTop (𝓝 artin) := by
+  have hπ : Tendsto (fun X : ℕ => (X.primeCounting : ℝ) * log X / X) atTop (𝓝 1) := by
+    have hne : ∀ᶠ x : ℝ in atTop, x / log x ≠ 0 := by
+      filter_upwards [eventually_gt_atTop 1] with x hx
+      exact (div_pos (by linarith) (log_pos hx)).ne'
+    apply (((isEquivalent_iff_tendsto_one hne).mp Nat.isEquivalent_primeCounting).comp
+      tendsto_natCast_atTop_atTop).congr
+    intro X
+    simp only [Function.comp_apply,Pi.div_apply,Nat.floor_natCast,div_div_eq_mul_div]
+  have ht := artin_scaled.div hπ one_ne_zero
+  rw [div_one] at ht
+  apply ht.congr'
+  filter_upwards [eventually_gt_atTop 1] with X hx
+  have hlog := log_pos (show (1:ℝ) < X by exact_mod_cast hx)
+  rw [Pi.div_apply,mul_div_assoc _ (log X) (X:ℝ),mul_div_assoc _ (log X) (X:ℝ)]
+  exact mul_div_mul_right _ _ (show log X / X ≠ 0 by positivity)
+
+end MooreDensity
+end
